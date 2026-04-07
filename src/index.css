@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #8b5cf6;
+  --secondary: #3b82f6;
+  --accent: #f43f5e;
+  --bg-dark: #020617;
+  --glass: rgba(15, 23, 42, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  
+  /* Aurora Colors - Default (Haze/Clouds) */
+  --aurora-1: #1e293b;
+  --aurora-2: #334155;
+  --aurora-3: #1e1b4b;
+}
+
+/* Weather-specific Aurora Color Schemes */
+[data-weather="Clear"] {
+  --aurora-1: #1e40af;
+  --aurora-2: #7c3aed;
+  --aurora-3: #f59e0b;
+  --accent: #fcd34d;
+}
+
+[data-weather="Rain"], [data-weather="Drizzle"] {
+  --aurora-1: #1e293b;
+  --aurora-2: #2563eb;
+  --aurora-3: #1d4ed8;
+  --accent: #60a5fa;
+}
+
+[data-weather="Clouds"] {
+  --aurora-1: #334155;
+  --aurora-2: #475569;
+  --aurora-3: #1e293b;
+  --accent: #cbd5e1;
+}
+
+[data-weather="Thunderstorm"] {
+  --aurora-1: #2e1065;
+  --aurora-2: #7c3aed;
+  --aurora-3: #000000;
+  --accent: #d8b4fe;
+}
+
+[data-weather="Snow"] {
+  --aurora-1: #1e293b;
+  --aurora-2: #f8fafc;
+  --aurora-3: #94a3b8;
+  --accent: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+/* Background Aurora Logic */
+.aurora-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-dark);
+  z-index: -1;
+  overflow: hidden;
+  transition: all 1s ease;
+}
+
+.aurora-blob {
+  position: absolute;
+  width: 80vw;
+  height: 80vw;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.4;
+  transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: screen;
+}
+
+.aurora-1 {
+  top: -20%;
+  left: -20%;
+  background: var(--aurora-1);
+  animation: float1 20s infinite alternate;
+}
+
+.aurora-2 {
+  bottom: -20%;
+  right: -20%;
+  background: var(--aurora-2);
+  animation: float2 25s infinite alternate;
+}
+
+.aurora-3 {
+  top: 20%;
+  right: 10%;
+  width: 60vw;
+  height: 60vw;
+  background: var(--aurora-3);
+  animation: float3 30s infinite alternate;
+  opacity: 0.2;
+}
+
+@keyframes float1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(10%, 10%) scale(1.1); }
+}
+
+@keyframes float2 {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-10%, -10%) scale(1); }
+}
+
+@keyframes float3 {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(5%, -5%) rotate(10deg); }
+}
+
+/* Main Container & Glassmorphism */
+.app-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.glass-panel {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  box-shadow: 0 16px 64px -16px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Top Bar & Live Clock */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -1rem;
+}
+
+.bar-controls {
+  display: flex;
+  gap: 1rem;
+}
+
+.sound-toggle {
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 100px;
+  color: var(--text-secondary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--glass-border);
+}
+
+.sound-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.sound-toggle.muted {
+  background: rgba(244, 63, 94, 0.1);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.2);
+}
+
+.live-clock {
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 100px;
+  color: var(--text-secondary);
+}
+
+.clock-icon {
+  color: var(--primary);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  letter-spacing: -3px;
+  margin: 0;
+  background: linear-gradient(to right, #fff, var(--text-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.accent {
+  color: var(--primary);
+  -webkit-text-fill-color: var(--primary);
+}
+
+/* Metric Cards */
+.metric-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.metric-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-8px);
+  border-color: var(--glass-border);
+}
+
+/* Animation Utilities */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
