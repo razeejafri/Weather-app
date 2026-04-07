@@ -1,21 +1,21 @@
 import { useState, useEffect, useRef } from "react";
 import SearchBox from "./SearchBox";
-import InfoBox from "./infoBox";
+import InfoBox from "./InfoBox";
 import WeatherOverlay from "./WeatherOverlay";
 import { motion, AnimatePresence } from "framer-motion";
 import { Clock, Volume2, VolumeX } from "lucide-react";
 
 // Using more reliable, direct MP3 links from a stable source
 const WEATHER_SOUNDS = {
-  Rain: "https://cdn.pixabay.com/audio/2024/10/30/audio_42e6870f29.mp3",
-  Drizzle: "https://cdn.pixabay.com/audio/2024/10/30/audio_42e6870f29.mp3",
-  Thunderstorm: "https://cdn.pixabay.com/audio/2024/10/30/audio_42e6870f29.mp3",
-  Snow: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
-  Clouds: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
-  Mist: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
-  Haze: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
-  Fog: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
-  Clear: "https://cdn.pixabay.com/audio/2022/03/15/audio_442b144fc5.mp3",
+    Rain: "https://cdn.pixabay.com/audio/2024/10/30/audio_42e6870f29.mp3",
+    Drizzle: "https://cdn.pixabay.com/audio/2024/10/30/audio_42e6870f29.mp3",
+    Thunderstorm: "https://cdn.pixabay.com/audio/2024/10/30/audio_42e6870f29.mp3",
+    Snow: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
+    Clouds: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
+    Mist: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
+    Haze: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
+    Fog: "https://cdn.pixabay.com/audio/2025/12/28/audio_51b7de1a9f.mp3",
+    Clear: "https://cdn.pixabay.com/audio/2022/03/15/audio_442b144fc5.mp3",
 };
 
 export default function WeatherApp() {
@@ -58,11 +58,11 @@ export default function WeatherApp() {
     useEffect(() => {
         const audio = audioRef.current;
         const soundUrl = WEATHER_SOUNDS[weatherInfo.weather] || WEATHER_SOUNDS.Clear;
-        
+
         audio.src = soundUrl;
         audio.loop = true;
         audio.volume = 0.25;
-        
+
         if (!isMuted) {
             audio.play().catch(e => console.log("Weather change play blocked"));
         }
@@ -86,7 +86,7 @@ export default function WeatherApp() {
                 <WeatherOverlay type={weatherInfo.weather} temp={weatherInfo.temp} />
             </div>
 
-            <motion.div 
+            <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8 }}
@@ -94,17 +94,17 @@ export default function WeatherApp() {
             >
                 <div className="top-bar">
                     <div className="bar-controls">
-                        <button 
-                          className={`sound-toggle glass-panel ${isMuted ? 'muted' : ''}`} 
-                          onClick={() => {
-                            const newMuteState = !isMuted;
-                            setIsMuted(newMuteState);
-                            if (!newMuteState) {
-                                audioRef.current.play().catch(e => console.log("Init play"));
-                            } else {
-                                audioRef.current.pause();
-                            }
-                          }}
+                        <button
+                            className={`sound-toggle glass-panel ${isMuted ? 'muted' : ''}`}
+                            onClick={() => {
+                                const newMuteState = !isMuted;
+                                setIsMuted(newMuteState);
+                                if (!newMuteState) {
+                                    audioRef.current.play().catch(e => console.log("Init play"));
+                                } else {
+                                    audioRef.current.pause();
+                                }
+                            }}
                         >
                             {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
                             <span>{isMuted ? 'Turn Sound ON' : 'Turn Sound OFF'}</span>
@@ -117,7 +117,7 @@ export default function WeatherApp() {
                 </div>
 
                 <div className="header">
-                    <motion.h1 
+                    <motion.h1
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="title"
@@ -125,9 +125,9 @@ export default function WeatherApp() {
                         Weather <span className="accent">Pulse</span>
                     </motion.h1>
                 </div>
-                
+
                 <SearchBox updateInfo={updateInfo} />
-                
+
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={weatherInfo.city}
